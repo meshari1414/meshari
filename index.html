@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meshari — Digital Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold:      oklch(78% 0.14 78);
+    --gold-dim:  oklch(60% 0.10 78);
+    --gold-glow: oklch(78% 0.14 78 / 0.18);
+    --bg:        oklch(10% 0.018 260);
+    --surface:   oklch(14% 0.020 260 / 0.7);
+    --border:    oklch(100% 0 0 / 0.07);
+    --text:      oklch(92% 0.008 80);
+    --muted:     oklch(60% 0.008 80);
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── Noise + radial glow background ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, oklch(78% 0.14 78 / 0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 90%, oklch(55% 0.18 260 / 0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* ─── Layout ─── */
+  .page {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 72px 20px 80px;
+    gap: 0;
+  }
+
+  /* ─── Hero ─── */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 52px;
+    animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .avatar-ring {
+    width: 86px; height: 86px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), oklch(55% 0.18 260));
+    padding: 2px;
+    animation: spin 8s linear infinite;
+  }
+  .avatar-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 10vw, 80px);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: var(--text);
+    text-align: center;
+  }
+  .name span {
+    color: var(--gold);
+  }
+
+  .tagline {
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ─── Social row ─── */
+  .socials {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 56px;
+    animation: fadeUp 0.9s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .social-btn {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+    backdrop-filter: blur(12px);
+  }
+  .social-btn:hover {
+    color: var(--gold);
+    border-color: var(--gold-dim);
+    box-shadow: 0 0 20px var(--gold-glow);
+    transform: translateY(-2px);
+  }
+  .social-btn svg { width: 20px; height: 20px; }
+
+  /* ─── Section label ─── */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 20px;
+    align-self: flex-start;
+    width: 100%;
+    max-width: 520px;
+    animation: fadeUp 0.9s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* ─── Project cards ─── */
+  .projects {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 18px;
+    padding: 18px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--text);
+    backdrop-filter: blur(16px);
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s, background 0.25s;
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    direction: rtl;
+  }
+  .card:hover {
+    border-color: var(--gold-dim);
+    box-shadow: 0 4px 32px var(--gold-glow), 0 1px 0 oklch(100% 0 0 / 0.06) inset;
+    transform: translateY(-2px);
+    background: oklch(16% 0.022 260 / 0.8);
+  }
+
+.card-body { flex: 1; min-width: 0; }
+  .card-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-desc {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-arrow {
+    color: var(--border);
+    flex-shrink: 0;
+    font-size: 28px;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .card:hover .card-arrow {
+    color: var(--gold);
+  }
+
+  /* staggered animation delays */
+  .projects .card:nth-child(1) { animation-delay: 0.30s; }
+  .projects .card:nth-child(2) { animation-delay: 0.38s; }
+  .projects .card:nth-child(3) { animation-delay: 0.46s; }
+  .projects .card:nth-child(4) { animation-delay: 0.54s; }
+  .projects .card:nth-child(5) { animation-delay: 0.62s; }
+  .projects .card:nth-child(6) { animation-delay: 0.70s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Footer ─── */
+  .footer {
+    margin-top: 60px;
+    font-size: 12px;
+    color: oklch(40% 0.008 80);
+    letter-spacing: 0.1em;
+    animation: fadeUp 0.9s 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 480px) {
+    .page { padding: 52px 16px 60px; }
+    .card { padding: 14px 16px; gap: 14px; }
+    .card-icon { width: 36px; height: 36px; border-radius: 8px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="avatar-ring">
+      <div class="avatar-inner">M</div>
+    </div>
+    <h1 class="name">Me<span>sh</span>ari</h1>
+    <!-- <p class="tagline">مهندس و مصمم</p> -->
+  </div>
+
+  <!-- Social links -->
+  <div class="socials">
+    <!-- Email -->
+    <a href="mailto:meshari1414@hotmail.com" class="social-btn" title="Email" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="3"/>
+        <polyline points="2,4 12,13 22,4"/>
+      </svg>
+    </a>
+    <!-- WhatsApp -->
+    <a href="https://api.whatsapp.com/send?phone=966503238666" class="social-btn" title="WhatsApp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12.004 2C6.477 2 2.01 6.458 2 11.985c-.003 1.764.46 3.484 1.34 5.002L2 22l5.183-1.303A10.042 10.042 0 0012.004 22c5.527 0 9.995-4.457 10-9.984C22.007 6.464 17.531 2 12.004 2zm0 18.295a8.32 8.32 0 01-4.24-1.158l-.304-.18-3.077.774.82-2.997-.198-.308a8.274 8.274 0 01-1.273-4.442c.007-4.566 3.733-8.281 8.278-8.281 2.21 0 4.287.86 5.852 2.423a8.206 8.206 0 012.427 5.84c-.005 4.566-3.731 8.279-8.285 8.279z"/>
+      </svg>
+    </a>
+    <!-- GitHub -->
+    <a href="https://github.com/meshari1414" class="social-btn" title="GitHub" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Projects section -->
+  <!-- <div class="section-label">Projects &amp; Works</div> -->
+
+  <div class="projects">
+
+    <a href="https://willowy-lokum-8a650c.netlify.app" class="card" target="_blank" rel="noopener">
+      <div class="card-body">
+        <div class="card-title">أنشاء اختبار  </div>
+        <div class="card-desc">صفحة تفاعلية لإنشاء الاختبارات بسهولة</div>
+      </div>
+      <div class="card-arrow">·</div>
+    </a>
+
+    <a href="https://meshari1414.github.io/chatm/#" class="card" target="_blank" rel="noopener">
+      <div class="card-body">
+        <div class="card-title">غرفة الدردشة</div>
+        <div class="card-desc">تطبيق دردشة للتواصل مع الأصدقاء</div>
+      </div>
+      <div class="card-arrow">·</div>
+    </a>
+
+    <a href="https://coruscating-moxie-52151a.netlify.app" class="card" target="_blank" rel="noopener">
+      <div class="card-body">
+        <div class="card-title">حساب المصروفات </div>
+        <div class="card-desc">تطبيق لإدارة المصروفات اليومية</div>
+      </div>
+      <div class="card-arrow">·</div>
+    </a>
+
+    <a href="https://terminal-break-box-20260304.netlify.app" class="card" target="_blank" rel="noopener">
+      <div class="card-body">
+        <div class="card-title">المحفظة الرقمية  </div>
+        <div class="card-desc">تطبيق لإدارة المحفظة الرقمية</div>
+      </div>
+      <div class="card-arrow">·</div>
+    </a>
+
+    <a href="https://fe6a71dc.pinme.dev" class="card" target="_blank" rel="noopener">
+      <div class="card-body">
+        <div class="card-title">حاسبة النقاط</div>
+        <div class="card-desc">تطبيق لحساب النقاط وتتبعها</div>
+      </div>
+      <div class="card-arrow">·</div>
+    </a>
+
+    <a href="https://meshari1414.github.io/game" class="card" target="_blank" rel="noopener">
+      <div class="card-body">
+        <div class="card-title"> لعبة تركيب الصور</div>
+        <div class="card-desc">لعبة ممتعة لتركيب قطع الصور  </div>
+      </div>
+      <div class="card-arrow">·</div>
+    </a>
+
+  </div>
+
+  <!-- <div class="footer">© 2026 Meshari</div> -->
+</div>
+
+<template id="__bundler_thumbnail" data-bg-color="#0d0e14">
+  <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="600" fill="#0d0e14"/>
+    <circle cx="200" cy="140" r="44" fill="none" stroke="#c9a84c" stroke-width="2.5"/>
+    <text x="200" y="152" text-anchor="middle" font-size="32" fill="#c9a84c" font-family="serif">M</text>
+    <text x="200" y="220" text-anchor="middle" font-size="36" fill="#f0ede6" font-family="serif" letter-spacing="6">Meshari</text>
+    <rect x="80" y="260" width="240" height="44" rx="10" fill="#1a1c28" opacity="0.8"/>
+    <rect x="80" y="316" width="240" height="44" rx="10" fill="#1a1c28" opacity="0.8"/>
+    <rect x="80" y="372" width="240" height="44" rx="10" fill="#1a1c28" opacity="0.8"/>
+    <rect x="80" y="428" width="240" height="44" rx="10" fill="#1a1c28" opacity="0.8"/>
+  </svg>
+</template>
+</body>
+</html>
